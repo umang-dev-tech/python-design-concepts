@@ -8,6 +8,7 @@ __pycache__/
 
 # Secret
 secrets
+**/**/__pycache__
 
 # Distribution / packaging
 .Python
