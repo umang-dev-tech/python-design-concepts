@@ -19,26 +19,34 @@ class File:
 class Folder:
     def __init__(self, name: str):
         self.__name = name
-        self.__files: List[File] = []
+        self.__components: List[FileSystemComponent] = []
 
-    def add_file(self, file:File):
-        self.__files.append(file)
+    def add_component(self, component: FileSystemComponent):
+        self.__components.append(component)
 
 
     def show_details(self):
         print(f"Folder Name: {self.__name}")
-        for file in self.__files:
-            print(file.show_details())
+        for component in self.__components:
+            print(component.show_details())
+        
 
 
 file1 = File("Image.png")
 file2 = File("ppt")
 file3 = File("word.exe")
 
-folder = Folder("my_drive")
+sub_folder = Folder("sub folder")
+sub_folder.add_component(file1)
+sub_folder.add_component(file2)
+sub_folder.add_component(file3)
 
-folder.add_file(file1)
-folder.add_file(file2)
-folder.add_file(file3)
+image_file = File("imageeeee")
+movie = File("Krish")
 
-folder.show_details()
+main_folder = Folder("main folder")
+main_folder.add_component(image_file)
+main_folder.add_component(movie)
+main_folder.add_component(sub_folder)
+
+main_folder.show_details()
